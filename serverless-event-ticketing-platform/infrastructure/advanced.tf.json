@@ -77,7 +77,7 @@
       "github_canary": {
         "count": "${local.github_count}",
         "name": "eventhub-dev-github-canary",
-        "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${var.github_oidc_provider_arn}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\", \"token.actions.githubusercontent.com:sub\": \"repo:${var.github_repository}:ref:refs/heads/main\"}}}]}"
+        "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${var.github_oidc_provider_arn}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\", \"token.actions.githubusercontent.com:sub\": \"repo:Vansh281999@80598819/aws-cloudfullstack-training@1498844777:ref:refs/heads/main\"}}}]}"
       }
     },
     "aws_cloudwatch_log_group": {
