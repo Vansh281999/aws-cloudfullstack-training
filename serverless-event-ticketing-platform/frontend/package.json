@@ -13,9 +13,9 @@
     "react-dom": "19.1.1"
   },
   "devDependencies": {
-    "vite": "7.2.2",
+    "@tailwindcss/vite": "4.1.17",
     "@vitejs/plugin-react": "5.1.0",
     "tailwindcss": "4.1.17",
-    "@tailwindcss/vite": "4.1.17"
+    "vite": "7.3.8"
   }
 }
