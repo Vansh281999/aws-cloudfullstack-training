@@ -1,0 +1,16 @@
+# CP2a: compile the existing WebFlux application without changing its Java source.
+FROM docker.io/library/maven:3.9.11-eclipse-temurin-21 AS maven-tools
+FROM ghcr.io/graalvm/native-image-community:21 AS builder
+COPY --from=maven-tools /usr/share/maven /opt/maven
+WORKDIR /workspace
+COPY pom.xml ./
+COPY src ./src
+RUN /opt/maven/bin/mvn --batch-mode --no-transfer-progress -Pnative native:compile -DskipTests \
+    && test -x target/eventhub
+
+# Run on the same OS family as the planned Lambda deployment.
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023 AS native-local
+WORKDIR /app
+COPY --from=builder /workspace/target/eventhub /app/eventhub
+EXPOSE 8080
+ENTRYPOINT ["/app/eventhub"]
