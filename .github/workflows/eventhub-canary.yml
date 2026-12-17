@@ -23,7 +23,7 @@ jobs:
       run:
         working-directory: serverless-event-ticketing-platform
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - uses: actions/setup-java@v4
@@ -61,7 +61,7 @@ jobs:
       FUNCTION: eventhub-dev-api
       REGISTRY: 493634523912.dkr.ecr.ap-southeast-2.amazonaws.com
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - uses: aws-actions/configure-aws-credentials@v4
