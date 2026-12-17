@@ -1,0 +1,2 @@
+# Reuse audit
+Source: product-catalog-audit.zip. Adapted AWS safety and checkpoint workflow steering, response envelope and pagination design from src/common/response.py and pagination.py. Cost controls adapted from docs/cost-control.md without copying stale credit/free-tier claims. CloudFormation and Python handlers remain reference only; no direct runtime reuse. Existing vanilla JS frontend is not React. No existing AWS resource adopted or modified. Existing scripts and tests remain reference for future checkpoints.

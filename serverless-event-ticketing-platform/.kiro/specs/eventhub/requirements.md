@@ -1,0 +1,5 @@
+# EventHub requirements
+Build a serverless concert and sports ticketing platform: event creation, seat selection, payment, QR tickets and live availability. Prevent double booking; confirmation email includes e-ticket.
+Required stack: Java 21 Spring Boot WebFlux, GraalVM native Lambda, React/Tailwind, Stripe Elements, DynamoDB conditional writes, ElastiCache Redis, Terraform. AWS: API Gateway, Lambda, DynamoDB, Redis, SQS, SNS, S3, CloudFront, Cognito, Step Functions, EventBridge, CloudWatch; add SES for attachments and X-Ray tracing.
+Original targets: 50,000 concurrent purchasers, cold start under 500 ms, API Gateway 10K requests/sec burst target (subject to quotas), 85%+ handler coverage, canary CI/CD. Performance tests deferred pending explicit approval, not claimed achieved. Public AWS website must operate without laptop.
+Admin creates events/seating charts and views sales analytics. Customers search by date/category/venue, select seats, checkout within 10 minutes, download tickets and see QR. Staff validates tickets once. Real-time updates via WebSocket; Redis is cache only.

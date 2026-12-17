@@ -1,0 +1,2 @@
+# Cost controls
+Existing budgets reported $2 and zero-spend; verify alerts, remaining credits, expiry and account plan before cloud deployment. Budgets are advisory. Estimate Sydney prices before every apply. Redis, VPC endpoints and NAT can incur ongoing charges; no NAT or Redis deployment without approval. On-demand DynamoDB, short log retention, low development throttles. No load tests without approval. Keep separate resource names and state; review destroy plan and preserve required evidence before cleanup.

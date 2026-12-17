@@ -1,0 +1,14 @@
+target/
+node_modules/
+dist/
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+.env*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+.idea/

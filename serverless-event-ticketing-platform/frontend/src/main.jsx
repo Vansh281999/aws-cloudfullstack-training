@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import './style.css';
+function App(){const [status,setStatus]=useState('Not checked');async function check(){setStatus('Checking…');try{const r=await fetch((import.meta.env.VITE_API_BASE_URL||'')+'/health');if(!r.ok)throw Error();const data=await r.json();setStatus(data.status==='UP'?'Backend online':'Unexpected response');}catch{setStatus('Backend unavailable');}}return <main className="min-h-screen bg-slate-950 text-white"><header className="mx-auto max-w-5xl px-6 py-6 text-xl font-bold">EventHub</header><section className="mx-auto max-w-5xl px-6 py-20"><p className="text-cyan-300 font-semibold">CONCERTS • SPORTS • LIVE EVENTS</p><h1 className="mt-4 text-5xl font-bold">Your next unforgettable event.</h1><p className="mt-6 text-slate-300">Project foundation preview. Event discovery and booking arrive in later checkpoints.</p><button onClick={check} className="mt-8 rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950">Check backend</button><p role="status" className="mt-4">{status}</p></section></main>};
+createRoot(document.getElementById('root')).render(<App/>);
