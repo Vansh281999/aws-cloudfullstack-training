@@ -1,0 +1,3 @@
+# EventHub sample catalog
+
+Run `./scripts/seed-demo-events.ps1` from the existing EventHub root. The script uses the configured capstone AWS CLI session, verifies the account, then atomically inserts each fictional published event and its 48 seats with conditional writes. It skips an existing matching event and never resets booked seats. It checks the public event list and each seat inventory after inserting. No infrastructure, source code, container images, or authentication settings are changed. No real events or payments are represented. Normal DynamoDB and API usage charges may apply. The script is not signed; follow corporate PowerShell policy. PowerShell and AWS execution were not tested during package preparation.

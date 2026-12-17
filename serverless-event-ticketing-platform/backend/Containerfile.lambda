@@ -7,7 +7,7 @@ WORKDIR /workspace
 COPY pom.xml ./
 COPY src ./src
 RUN sed -i 's|<artifactId>native-maven-plugin</artifactId>|<artifactId>native-maven-plugin</artifactId><configuration><buildArgs><buildArg>-march=compatibility</buildArg></buildArgs></configuration>|' pom.xml
-RUN native-image --version && /opt/maven/bin/mvn --batch-mode --no-transfer-progress -Pnative native:compile -DskipTests && test -x target/eventhub
+RUN --mount=type=cache,target=/root/.m2/repository native-image --version && /opt/maven/bin/mvn --batch-mode --no-transfer-progress -U -e -Pnative native:compile -DskipTests && test -x target/eventhub
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
 WORKDIR /app

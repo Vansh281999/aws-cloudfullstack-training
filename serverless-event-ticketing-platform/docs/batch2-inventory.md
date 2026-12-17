@@ -1,0 +1,2 @@
+# Batch 2A inventory implementation candidate
+Adds Cognito access-token validation and event/inventory endpoints. Existing health controller untouched. No deployment changes. Requires EVENTHUB_ISSUER, EVENTHUB_CLIENT_ID and AWS region/credentials for runtime. Local unit tests need mocking or environment configuration; existing health test must be reviewed. Not yet compiled or native-tested. Not a complete Batch 2: reservations, payments, tickets, pagination, filters, error contract, full inventory completeness validation, IAM and routes remain outstanding. Do not deploy yet.

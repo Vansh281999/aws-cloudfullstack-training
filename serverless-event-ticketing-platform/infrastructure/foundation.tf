@@ -1,3 +1,11 @@
+variable "payment_mode" {
+  type = string
+  default = "demo"
+  validation {
+    condition = contains(["demo", "stripe"], var.payment_mode)
+    error_message = "payment_mode must be demo or stripe."
+  }
+}
 variable "image_uri" {
   type    = string
   default = ""
@@ -49,6 +57,8 @@ resource "aws_dynamodb_table" "data" {
   for_each     = local.tables
   name         = "eventhub-dev-${each.key}"
   billing_mode = "PAY_PER_REQUEST"
+  stream_enabled = each.key == "seats" && local.advanced_count == 1
+  stream_view_type = each.key == "seats" && local.advanced_count == 1 ? "KEYS_ONLY" : null
   hash_key     = each.value.pk
   range_key    = each.value.sk
   dynamic "attribute" {
@@ -97,11 +107,19 @@ resource "aws_lambda_function" "api" {
   memory_size                    = 512
   timeout                        = 30
   reserved_concurrent_executions = -1
-  depends_on                     = [aws_iam_role_policy.logs]
+  environment {
+    variables = {
+      EVENTHUB_ISSUER    = "https://cognito-idp.ap-southeast-2.amazonaws.com/${aws_cognito_user_pool.users.id}"
+      EVENTHUB_CLIENT_ID = aws_cognito_user_pool_client.web.id
+      EVENTHUB_PAYMENT_MODE = var.payment_mode
+    }
+  }
+  depends_on = [aws_iam_role_policy.logs, aws_iam_role_policy.ticketing]
 }
 resource "aws_apigatewayv2_api" "api" {
   name          = "eventhub-dev-api"
   protocol_type = "HTTP"
+  # Website and API use the same HTTPS origin; no cross-origin access required.
 }
 resource "aws_apigatewayv2_stage" "dev" {
   api_id      = aws_apigatewayv2_api.api.id
@@ -116,7 +134,7 @@ resource "aws_apigatewayv2_integration" "api" {
   count                  = var.image_uri == "" ? 0 : 1
   api_id                 = aws_apigatewayv2_api.api.id
   integration_type       = "AWS_PROXY"
-  integration_uri        = aws_lambda_function.api[0].invoke_arn
+  integration_uri        = local.canary_count == 1 ? aws_lambda_alias.live[0].invoke_arn : aws_lambda_function.api[0].invoke_arn
   payload_format_version = "2.0"
 }
 resource "aws_apigatewayv2_route" "health" {

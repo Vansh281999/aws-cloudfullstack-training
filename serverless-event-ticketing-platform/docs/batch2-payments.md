@@ -1,0 +1,2 @@
+# Payment and ticket candidate
+Test Stripe keys only. Configure secrets securely before deployment; never commit them. Webhook endpoint accepts signed payment_intent.succeeded events. Atomic paid transition and ticket creation; expired reservations trigger an idempotent refund. QR is SVG, entry validation is single-use. This is a candidate, not production-ready: refund reconciliation, durable expiry worker, PDF, pagination, IAM, API routes, native build and integration/concurrency tests remain. Do not deploy this package yet. Run Maven clean test once.

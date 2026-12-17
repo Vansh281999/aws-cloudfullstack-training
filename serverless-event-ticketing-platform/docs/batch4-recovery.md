@@ -1,0 +1,7 @@
+# Batch 4 recovery — CloudFront account verification blocked
+
+Use this after the failed CloudFront CreateDistributionWithTags (403) apply. The Java image has already been pushed and deployed. This package reuses the private S3 bucket, API Gateway, Cognito, DynamoDB and existing Java Lambda. It adds a Python 3.12 Lambda solely for GET / and GET /assets/{proxy+}. The browser and API share one HTTPS origin. The OAC already created remains managed by Terraform; no CloudFront distribution is requested. No public S3 policy is added.
+
+Extract to the existing EventHub root, overwriting foundation.tf and website.tf. Run `./scripts/batch4-recover.ps1` in PowerShell using organization-approved script execution. Do not run the previous batch4-deploy.ps1 or reuse batch4.tfplan. Preserve local state and deployment.auto.tfvars. The recovery script checks exact AWS account, image, partial state and denies deletion/replacement before approval. It uses the already built frontend/dist. Review the plan and type APPLY only if approved. No ECR push, Maven or npm rebuild.
+
+CloudFront verification is still necessary to satisfy the syllabus CDN requirement; contact AWS Support or IBM program administrators. The alternate architecture is for a small demo and shares the low API throttling limit and Lambda concurrency quota. Usage charges may apply. Actual AWS deployment and authenticated booking must be verified by the user. Python handler limits each served asset to 3 MiB and only reads index.html and assets/ from private S3.
