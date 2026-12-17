@@ -16,3 +16,22 @@ CP12: pending — Monitoring
 CP13: pending — CI/CD canary
 CP14: pending — Final demo
 No AWS changes or Kiro agent calls in CP1.
+
+## Batch 1 - AWS Foundation Deployment
+
+Completed: 17 December 2026
+
+- CP0, CP1, CP2 and CP3 completed for foundation scope.
+- GraalVM native Java 21 container deployed.
+- 20 Terraform-managed AWS resources provisioned.
+- Six DynamoDB tables and Cognito provisioned.
+- Public health endpoint verified.
+- AWS region: ap-southeast-2.
+- Lambda memory: 512 MB.
+- Account concurrency quota: 10.
+- Reserved concurrency disabled due to account quota.
+- DynamoDB and Cognito application integration pending.
+- Next: Batch 2 ticketing backend.
+- Large-scale load testing deferred.
+- HTTP API usage-plan requirement remains unresolved.
+

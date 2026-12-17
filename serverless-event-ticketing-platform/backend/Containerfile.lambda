@@ -1,0 +1,17 @@
+# Build separately from the verified CP2A image.
+ARG GRAAL_IMAGE=container-registry.oracle.com/graalvm/native-image:21
+FROM docker.io/library/maven:3.9.11-eclipse-temurin-21 AS maven-tools
+FROM ${GRAAL_IMAGE} AS builder
+COPY --from=maven-tools /usr/share/maven /opt/maven
+WORKDIR /workspace
+COPY pom.xml ./
+COPY src ./src
+RUN sed -i 's|<artifactId>native-maven-plugin</artifactId>|<artifactId>native-maven-plugin</artifactId><configuration><buildArgs><buildArg>-march=compatibility</buildArg></buildArgs></configuration>|' pom.xml
+RUN native-image --version && /opt/maven/bin/mvn --batch-mode --no-transfer-progress -Pnative native:compile -DskipTests && test -x target/eventhub
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
+WORKDIR /app
+COPY --from=builder /workspace/target/eventhub /app/eventhub
+ENV AWS_LWA_PORT=8080 AWS_LWA_READINESS_CHECK_PATH=/health SERVER_PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["/app/eventhub"]
