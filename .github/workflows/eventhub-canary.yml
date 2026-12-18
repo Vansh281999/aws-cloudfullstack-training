@@ -74,8 +74,10 @@ jobs:
           test "$(aws sts get-caller-identity --query Account --output text)" = 493634523912
           IMAGE="$REGISTRY/eventhub-dev-api:ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
-          docker build --platform linux/amd64 -f backend/Containerfile.lambda -t "$IMAGE" backend
-          docker push "$IMAGE"
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+            --output "type=image,name=$IMAGE,push=true,oci-mediatypes=false" \
+            -f backend/Containerfile.lambda backend
+          docker buildx imagetools inspect --raw "$IMAGE" | python3 -c 'import json,sys; m=json.load(sys.stdin); assert m.get("mediaType") == "application/vnd.docker.distribution.manifest.v2+json" and "manifests" not in m, m; print("Lambda-compatible image manifest verified")'
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
       - name: Publish version, smoke test, and deploy canary
         run: bash ci/canary-release.sh
